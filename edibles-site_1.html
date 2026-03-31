@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edibles — Guía de Dosis & Recetas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1f14;
+    --cream: #f5f0e8;
+    --sage: #4a6741;
+    --sage-light: #6b8f61;
+    --sage-pale: #c8d9c3;
+    --moss: #2e4028;
+    --clay: #c4874a;
+    --clay-pale: #f0dcc5;
+    --white: #fafaf7;
+    --gray: #8a8f84;
+    --border: rgba(74,103,65,0.2);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── GRAIN OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(245,240,232,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--moss);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav-logo span { color: var(--clay); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--sage); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -10%;
+    top: -10%;
+    width: 70%;
+    height: 120%;
+    background: radial-gradient(ellipse at center, var(--sage-pale) 0%, transparent 70%);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--moss);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--clay);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--gray);
+    max-width: 420px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--moss);
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .hero-cta:hover { background: var(--sage); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(46,64,40,0.1);
+  }
+
+  .hero-card-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.5rem;
+  }
+
+  .dose-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .dose-pill {
+    padding: 0.4rem 0.9rem;
+    border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .pill-beginner { background: #EAF3DE; color: #3B6D11; }
+  .pill-casual   { background: #E6F1FB; color: #0C447C; }
+  .pill-regular  { background: #FAEEDA; color: #633806; }
+  .pill-expert   { background: #FAECE7; color: #712B13; }
+  .pill-high     { background: #FCEBEB; color: #791F1F; }
+
+  .hero-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .hero-stat {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+  }
+
+  .hero-stat .hs-val {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--moss);
+    line-height: 1;
+  }
+
+  .hero-stat .hs-label {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-top: 0.25rem;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 6rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    max-width: 100%;
+    padding: 6rem 0;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--moss);
+    margin-bottom: 1rem;
+  }
+
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--gray);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0 3rem;
+    width: calc(100% - 6rem);
+  }
+
+  /* ─── CALCULADORA ─── */
+  #calculadora {
+    background: var(--moss);
+    color: var(--cream);
+    padding: 6rem 0;
+    max-width: 100%;
+  }
+
+  #calculadora .section-tag { color: var(--sage-pale); }
+  #calculadora .section-title { color: var(--cream); }
+  #calculadora .section-lead { color: var(--sage-pale); }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .calc-panel {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 2rem;
+  }
+
+  .calc-panel h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .calc-row {
+    margin-bottom: 1.5rem;
+  }
+
+  .calc-row label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--sage-pale);
+    margin-bottom: 0.5rem;
+  }
+
+  .calc-row label strong {
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-weight: 400;
+  }
+
+  input[type=range] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.15);
+    outline: none;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--clay);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .result-card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+
+  .result-card .rv {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .result-card .rl {
+    font-size: 0.75rem;
+    color: var(--sage-pale);
+    margin-top: 0.35rem;
+  }
+
+  .experience-bar {
+    margin-top: 1.5rem;
+  }
+
+  .exp-label {
+    font-size: 0.75rem;
+    color: var(--sage-pale);
+    margin-bottom: 0.75rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .exp-tiers {
+    display: flex;
+    gap: 4px;
+  }
+
+  .exp-tier {
+    flex: 1;
+    padding: 0.6rem 0.4rem;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 500;
+    opacity: 0.35;
+    transition: opacity 0.3s;
+    cursor: default;
+  }
+
+  .exp-tier.active { opacity: 1; }
+
+  .exp-tier.t0 { background: #EAF3DE; color: #3B6D11; }
+  .exp-tier.t1 { background: #E6F1FB; color: #0C447C; }
+  .exp-tier.t2 { background: #FAEEDA; color: #633806; }
+  .exp-tier.t3 { background: #FAECE7; color: #712B13; }
+  .exp-tier.t4 { background: #FCEBEB; color: #791F1F; }
+
+  .calc-warning {
+    background: rgba(196,135,74,0.15);
+    border: 1px solid rgba(196,135,74,0.3);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    font-size: 0.82rem;
+    color: var(--clay);
+    margin-top: 1rem;
+    line-height: 1.6;
+    display: none;
+  }
+
+  /* ─── RECETAS ─── */
+  .recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .recipe-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+
+  .recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(46,64,40,0.12);
+  }
+
+  .recipe-thumb {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+  }
+
+  .recipe-body {
+    padding: 1.5rem;
+  }
+
+  .recipe-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+
+  .recipe-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--moss);
+    margin-bottom: 0.5rem;
+  }
+
+  .recipe-desc {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .recipe-meta {
+    display: flex;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--gray);
+  }
+
+  .recipe-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,31,20,0.7);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--white);
+    border-radius: 24px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 2.5rem;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s;
+  }
+
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .modal-close:hover { background: var(--cream); }
+
+  .modal-thumb {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .modal h2 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--moss);
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-section h3 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gray);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+
+  .ingredients-list {
+    list-style: none;
+  }
+
+  .ingredients-list li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .ingredients-list li:last-child { border-bottom: none; }
+
+  .ingredient-amount {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--sage);
+    font-weight: 500;
+  }
+
+  .steps-list {
+    list-style: none;
+    counter-reset: steps;
+  }
+
+  .steps-list li {
+    counter-increment: steps;
+    padding: 0.75rem 0 0.75rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    position: relative;
+  }
+
+  .steps-list li::before {
+    content: counter(steps);
+    position: absolute;
+    left: 0;
+    top: 0.75rem;
+    width: 22px;
+    height: 22px;
+    background: var(--sage);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+  }
+
+  .steps-list li:last-child { border-bottom: none; }
+
+  .modal-tip {
+    background: var(--clay-pale);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    font-size: 0.85rem;
+    color: #6b3d10;
+    line-height: 1.6;
+  }
+
+  /* ─── GUÍA PRINCIPIANTES ─── */
+  #guia {
+    background: var(--white);
+    max-width: 100%;
+    padding: 6rem 0;
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .guide-card {
+    padding: 1.75rem;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .guide-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -0.5rem;
+    right: 1rem;
+    font-family: var(--font-display);
+    font-size: 6rem;
+    color: var(--sage-pale);
+    opacity: 0.4;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .guide-icon {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .guide-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--moss);
+    margin-bottom: 0.5rem;
+  }
+
+  .guide-card p {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ─── TIPOS DE EDIBLES ─── */
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .type-card {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .type-card:hover { border-color: var(--sage-light); }
+
+  .type-icon-box {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .type-content h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--moss);
+    margin-bottom: 0.35rem;
+  }
+
+  .type-content p {
+    font-size: 0.83rem;
+    color: var(--gray);
+    line-height: 1.65;
+    margin-bottom: 0.75rem;
+  }
+
+  .type-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+  }
+
+  .badge-onset { background: var(--clay-pale); color: #6b3d10; }
+  .badge-dur   { background: var(--sage-pale); color: var(--moss); }
+  .badge-diff  { background: #e8e3f0; color: #4a3a6b; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--moss);
+    color: var(--sage-pale);
+    text-align: center;
+    padding: 3rem;
+  }
+
+  footer .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+
+  footer p {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto 1rem;
+    color: var(--sage-pale);
+  }
+
+  footer .disclaimer {
+    font-size: 0.72rem;
+    opacity: 0.55;
+    font-family: var(--font-mono);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1rem;
+    margin-top: 1rem;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.7s both;
+  }
+
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+
+  .hero-visual { animation: fadeUp 0.9s 0.3s both; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero::after { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .section-inner { padding: 0 1.5rem; }
+    .calc-grid { grid-template-columns: 1fr; }
+    .recipes-grid { grid-template-columns: 1fr; }
+    .guide-grid { grid-template-columns: 1fr 1fr; }
+    .types-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">🌿 <span>edibles</span>guía</a>
+  <ul class="nav-links">
+    <li><a href="#calculadora">Calculadora</a></li>
+    <li><a href="#recetas">Recetas</a></li>
+    <li><a href="#guia">Guía</a></li>
+    <li><a href="#tipos">Tipos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Guía práctica para consumo responsable</div>
+    <h1>Cocina con<br><em>intención.</em><br>Consume con<br>conciencia.</h1>
+    <p class="hero-desc">Todo lo que necesitas saber para preparar edibles de cannabis: dosis precisas, recetas paso a paso y guía para principiantes.</p>
+    <a href="#calculadora" class="hero-cta">Calcular mi dosis →</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-label">// Rangos de experiencia</div>
+      <div class="dose-pills">
+        <span class="dose-pill pill-beginner">2.5–5mg · Principiante</span>
+        <span class="dose-pill pill-casual">5–15mg · Ocasional</span>
+        <span class="dose-pill pill-regular">15–30mg · Regular</span>
+        <span class="dose-pill pill-expert">30–50mg · Experimentado</span>
+        <span class="dose-pill pill-high">50mg+ · Alto</span>
+      </div>
+      <div class="hero-stat-grid">
+        <div class="hero-stat">
+          <div class="hs-val">1–2h</div>
+          <div class="hs-label">Tiempo de inicio</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hs-val">4–8h</div>
+          <div class="hs-label">Duración del efecto</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hs-val">90%</div>
+          <div class="hs-label">Potencia típica destilado</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hs-val">70°C</div>
+          <div class="hs-label">Temperatura máxima</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CALCULADORA -->
+<div id="calculadora" class="section-full">
+  <div class="section-inner">
+    <div class="section-tag">// 01 — Herramienta</div>
+    <h2 class="section-title" style="color:var(--cream)">Calculadora de dosis</h2>
+    <p class="section-lead">Ingresa los datos de tu concentrado y la cantidad de porciones que deseas preparar.</p>
+
+    <div class="calc-grid">
+      <!-- INPUTS -->
+      <div class="calc-panel">
+        <h3>Parámetros del concentrado</h3>
+
+        <div class="calc-row">
+          <label>Potencia del destilado <strong id="lbl-pot">90%</strong></label>
+          <input type="range" id="sl-pot" min="60" max="99" step="1" value="90">
+        </div>
+
+        <div class="calc-row">
+          <label>Cantidad de producto <strong id="lbl-prod">1000 mg</strong></label>
+          <input type="range" id="sl-prod" min="250" max="5000" step="250" value="1000">
+        </div>
+
+        <div class="calc-row">
+          <label>Número de porciones <strong id="lbl-porc">20</strong></label>
+          <input type="range" id="sl-porc" min="5" max="100" step="5" value="20">
+        </div>
+
+        <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.1);">
+          <div class="exp-label">nivel de experiencia resultante</div>
+          <div class="exp-tiers">
+            <div class="exp-tier t0" id="et0">Principiante<br><span style="font-family:var(--font-mono)">2.5–5mg</span></div>
+            <div class="exp-tier t1" id="et1">Ocasional<br><span style="font-family:var(--font-mono)">5–15mg</span></div>
+            <div class="exp-tier t2" id="et2">Regular<br><span style="font-family:var(--font-mono)">15–30mg</span></div>
+            <div class="exp-tier t3" id="et3">Expert<br><span style="font-family:var(--font-mono)">30–50mg</span></div>
+            <div class="exp-tier t4" id="et4">Alto<br><span style="font-family:var(--font-mono)">50mg+</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTADOS -->
+      <div class="calc-panel">
+        <h3>Resultados</h3>
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="rv" id="res-total">900</div>
+            <div class="rl">mg THC activo total</div>
+          </div>
+          <div class="result-card">
+            <div class="rv" id="res-porcion">45.0</div>
+            <div class="rl">mg THC por porción</div>
+          </div>
+          <div class="result-card">
+            <div class="rv" id="res-dest">50.0</div>
+            <div class="rl">mg destilado por porción</div>
+          </div>
+          <div class="result-card">
+            <div class="rv" id="res-mcg">0.050</div>
+            <div class="rl">g destilado por porción</div>
+          </div>
+        </div>
+
+        <div class="calc-warning" id="calc-warn">
+          ⚠ Dosis alta detectada. Recuerda esperar al menos 2 horas antes de consumir una segunda porción. Los efectos de los edibles son más intensos y duraderos que el consumo inhalado.
+        </div>
+
+        <div style="margin-top:1.5rem; padding:1rem; background:rgba(255,255,255,0.05); border-radius:12px;">
+          <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--sage-pale); margin-bottom:0.5rem; font-family:var(--font-mono);">Regla de oro</div>
+          <p style="font-size:0.83rem; color:var(--sage-pale); line-height:1.7;">Empieza con la dosis más baja, espera 2 horas y evalúa el efecto antes de re-dosificar. Los edibles tienen un inicio lento pero los efectos son más intensos y duran más.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RECETAS -->
+<section id="recetas">
+  <div class="section-tag">// 02 — Recetas</div>
+  <h2 class="section-title">Recetas básicas</h2>
+  <p class="section-lead">Preparaciones sencillas para incorporar tu concentrado en distintos formatos.</p>
+
+  <div class="recipes-grid" id="recipes-grid"></div>
+</section>
+
+<!-- GUÍA -->
+<div id="guia" class="section-full">
+  <div class="section-inner">
+    <div class="section-tag">// 03 — Principiantes</div>
+    <h2 class="section-title">Guía para empezar</h2>
+    <p class="section-lead">Conceptos clave antes de tu primera experiencia con edibles.</p>
+
+    <div class="guide-grid">
+      <div class="guide-card" data-num="1">
+        <div class="guide-icon">🌡</div>
+        <h3>Temperatura crítica</h3>
+        <p>El THC se degrada por encima de los 70°C. Mezcla el destilado siempre con la grasa fuera del fuego o a temperatura baja para preservar su potencia.</p>
+      </div>
+      <div class="guide-card" data-num="2">
+        <div class="guide-icon">⏱</div>
+        <h3>Tiempo de inicio</h3>
+        <p>Los edibles tardan entre 30 minutos y 2 horas en hacer efecto, dependiendo de tu metabolismo y si has comido. Nunca re-dosifiques antes de las 2 horas.</p>
+      </div>
+      <div class="guide-card" data-num="3">
+        <div class="guide-icon">🧈</div>
+        <h3>Grasa es clave</h3>
+        <p>El THC es liposoluble: necesita grasa para absorberse. Mantequilla, aceite de coco y ghee son los mejores vehículos. Mezcla bien hasta homogeneizar.</p>
+      </div>
+      <div class="guide-card" data-num="4">
+        <div class="guide-icon">⚖️</div>
+        <h3>Pesa tus porciones</h3>
+        <p>Usa una balanza de precisión (0.01g) para asegurarte de que cada pieza tiene la misma cantidad. La distribución irregular es la causa más común de malas experiencias.</p>
+      </div>
+      <div class="guide-card" data-num="5">
+        <div class="guide-icon">💧</div>
+        <h3>Set y setting</h3>
+        <p>Consume en un ambiente cómodo y conocido, acompañado si es tu primera vez. Ten agua, snacks y un lugar donde puedas relajarte disponibles.</p>
+      </div>
+      <div class="guide-card" data-num="6">
+        <div class="guide-icon">📦</div>
+        <h3>Almacenamiento</h3>
+        <p>Guarda tus edibles en recipientes herméticos en el refrigerador, claramente etiquetados. Fuera del alcance de niños y mascotas. Máximo 2 semanas.</p>
+      </div>
+      <div class="guide-card" data-num="7">
+        <div class="guide-icon">🩺</div>
+        <h3>Interacciones</h3>
+        <p>El cannabis puede interactuar con algunos medicamentos. Si tomas medicación regular o tienes condiciones de salud, consulta con un profesional antes de consumir.</p>
+      </div>
+      <div class="guide-card" data-num="8">
+        <div class="guide-icon">🧠</div>
+        <h3>Si es demasiado</h3>
+        <p>Si el efecto es más intenso de lo esperado: quédate en calma, recuesta, bebe agua. No es posible una sobredosis fatal. El efecto pasará. El CBD puede ayudar a contrarrestar el THC.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPOS -->
+<section id="tipos">
+  <div class="section-tag">// 04 — Formatos</div>
+  <h2 class="section-title">Tipos de edibles</h2>
+  <p class="section-lead">Cada formato tiene características distintas de inicio, duración y dificultad de preparación.</p>
+
+  <div class="types-grid">
+    <div class="type-card">
+      <div class="type-icon-box">🍫</div>
+      <div class="type-content">
+        <h3>Chocolates y trufas</h3>
+        <p>La grasa del cacao es un excelente portador de THC. Fácil de dosificar por pieza. El chocolate oscuro oculta mejor el sabor del destilado.</p>
+        <div class="type-badges">
+          <span class="badge badge-onset">Inicio: 45–90 min</span>
+          <span class="badge badge-dur">Duración: 4–6h</span>
+          <span class="badge badge-diff">Dificultad: fácil</span>
+        </div>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon-box">🍬</div>
+      <div class="type-content">
+        <h3>Gomitas y gummies</h3>
+        <p>Formato muy popular. Permiten dosis precisas por unidad. El destilado se incorpora en la mezcla de gelatina líquida antes de moldear. Requieren emulsificante.</p>
+        <div class="type-badges">
+          <span class="badge badge-onset">Inicio: 60–120 min</span>
+          <span class="badge badge-dur">Duración: 4–8h</span>
+          <span class="badge badge-diff">Dificultad: media</span>
+        </div>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon-box">🧁</div>
+      <div class="type-content">
+        <h3>Repostería (brownies, cookies)</h3>
+        <p>El método clásico. Se prepara primero la mantequilla o aceite infusionado, luego se usa como ingrediente en la receta normal. Fácil distribución uniforme.</p>
+        <div class="type-badges">
+          <span class="badge badge-onset">Inicio: 60–90 min</span>
+          <span class="badge badge-dur">Duración: 5–7h</span>
+          <span class="badge badge-diff">Dificultad: fácil</span>
+        </div>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon-box">🥥</div>
+      <div class="type-content">
+        <h3>Aceite y mantequilla</h3>
+        <p>Base fundamental para todas las demás preparaciones. El destilado se disuelve en grasa caliente (máx 70°C) y puede usarse en cualquier receta que lleve grasa.</p>
+        <div class="type-badges">
+          <span class="badge badge-onset">Inicio: varía</span>
+          <span class="badge badge-dur">Base para todo</span>
+          <span class="badge badge-diff">Dificultad: muy fácil</span>
+        </div>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon-box">🍵</div>
+      <div class="type-content">
+        <h3>Bebidas y tinturas</h3>
+        <p>Requieren un agente emulsificante (lecitina de girasol) para dispersarse en agua. El inicio es más rápido que los sólidos. Difícil controlar la dosis exacta.</p>
+        <div class="type-badges">
+          <span class="badge badge-onset">Inicio: 20–60 min</span>
+          <span class="badge badge-dur">Duración: 3–5h</span>
+          <span class="badge badge-diff">Dificultad: media-alta</span>
+        </div>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon-box">💊</div>
+      <div class="type-content">
+        <h3>Cápsulas</h3>
+        <p>Formato medicinal por excelencia. Alta precisión de dosis. El destilado mezclado con aceite de coco se encapsula en cápsulas de gelatina. Requiere equipo de encapsulado.</p>
+        <div class="type-badges">
+          <span class="badge badge-onset">Inicio: 60–90 min</span>
+          <span class="badge badge-dur">Duración: 6–8h</span>
+          <span class="badge badge-diff">Dificultad: media</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🌿 ediblesguía</div>
+  <p>Información educativa para adultos. El consumo de cannabis es responsabilidad individual y está sujeto a la legislación de cada país.</p>
+  <div class="disclaimer">Este sitio no reemplaza asesoría médica profesional · Consume con responsabilidad · Solo para mayores de edad</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ─── CALCULADORA ───
+const slPot  = document.getElementById('sl-pot');
+const slProd = document.getElementById('sl-prod');
+const slPorc = document.getElementById('sl-porc');
+
+function updateCalc() {
+  const pot  = +slPot.value / 100;
+  const prod = +slProd.value;
+  const porc = +slPorc.value;
+
+  document.getElementById('lbl-pot').textContent  = slPot.value + '%';
+  document.getElementById('lbl-prod').textContent = prod + ' mg';
+  document.getElementById('lbl-porc').textContent = porc;
+
+  const thcTotal  = Math.round(prod * pot);
+  const thcPorc   = +(thcTotal / porc).toFixed(1);
+  const destPorc  = +(prod / porc).toFixed(1);
+  const destG     = (destPorc / 1000).toFixed(3);
+
+  document.getElementById('res-total').textContent  = thcTotal;
+  document.getElementById('res-porcion').textContent = thcPorc;
+  document.getElementById('res-dest').textContent   = destPorc;
+  document.getElementById('res-mcg').textContent    = destG;
+
+  // tiers
+  const tiers = [
+    { id:'et0', min:0,  max:5  },
+    { id:'et1', min:5,  max:15 },
+    { id:'et2', min:15, max:30 },
+    { id:'et3', min:30, max:50 },
+    { id:'et4', min:50, max:9999 },
+  ];
+  tiers.forEach(t => {
+    const el = document.getElementById(t.id);
+    el.classList.toggle('active', thcPorc >= t.min && thcPorc < t.max);
+  });
+
+  const warn = document.getElementById('calc-warn');
+  warn.style.display = thcPorc > 30 ? 'block' : 'none';
+}
+
+[slPot, slProd, slPorc].forEach(s => s.addEventListener('input', updateCalc));
+updateCalc();
+
+// ─── RECETAS ───
+const recipes = [
+  {
+    emoji: '🧈', bg: '#FAEEDA',
+    tag: 'Base fundamental',
+    title: 'Mantequilla de cannabis',
+    desc: 'La base más versátil. Úsala en cualquier receta que lleve mantequilla.',
+    tiempo: '20 min', porciones: '250g',
+    ingredients: [
+      { name: 'Mantequilla sin sal', amount: '250g' },
+      { name: 'Destilado de THC', amount: 'según dosis' },
+      { name: 'Agua filtrada', amount: '60ml (opcional)' },
+    ],
+    steps: [
+      'Derrite la mantequilla a baño María a temperatura no mayor de 65°C. NO uses fuego directo.',
+      'Una vez derretida, retira del fuego y espera que baje a 60°C aproximadamente.',
+      'Añade el destilado de THC previamente pesado con balanza de precisión.',
+      'Mezcla vigorosamente durante 2-3 minutos hasta homogeneizar completamente.',
+      'Vierte en molde de silicona o recipiente hermético. Refrigera hasta solidificar.',
+      'Usa en cualquier receta reemplazando la mantequilla normal en proporción 1:1.',
+    ],
+    tip: '💡 La mantequilla de cannabis se conserva hasta 3 semanas refrigerada o 3 meses congelada. Etiqueta siempre con la dosis por gramo.'
+  },
+  {
+    emoji: '🍫', bg: '#F0E6D3',
+    tag: 'Clásico · 30 min',
+    title: 'Brownies de chocolate',
+    desc: 'El edible más clásico y confiable. Textura densa, sabor intenso.',
+    tiempo: '45 min', porciones: '16 cuadros',
+    ingredients: [
+      { name: 'Mantequilla de cannabis', amount: '120g' },
+      { name: 'Chocolate negro 70%', amount: '200g' },
+      { name: 'Azúcar', amount: '200g' },
+      { name: 'Huevos', amount: '3 und' },
+      { name: 'Harina', amount: '100g' },
+      { name: 'Cacao en polvo', amount: '30g' },
+      { name: 'Sal', amount: '1 pizca' },
+    ],
+    steps: [
+      'Precalienta el horno a 170°C. Forra un molde 20×20cm con papel mantequilla.',
+      'Derrite el chocolate junto a la mantequilla de cannabis a baño María (máx 65°C). Mezcla bien.',
+      'Agrega el azúcar y mezcla. Añade los huevos uno a uno, batiendo entre cada adición.',
+      'Incorpora la harina, el cacao y la sal tamizados. Mezcla solo hasta integrar.',
+      'Vierte en el molde y hornea 22-25 minutos. El centro debe quedar ligeramente húmedo.',
+      'Enfría completamente (mínimo 1 hora) antes de cortar en 16 cuadros iguales.',
+    ],
+    tip: '💡 Usa una regla para cortar cuadros perfectamente iguales. La consistencia en el tamaño garantiza la misma dosis por pieza.'
+  },
+  {
+    emoji: '🍬', bg: '#EAF3DE',
+    tag: 'Preciso · 1 hora',
+    title: 'Gomitas de gelatina',
+    desc: 'Formato ideal para dosis exactas y consumo discreto. Requiere moldes.',
+    tiempo: '60 min + reposo', porciones: '40 gomitas',
+    ingredients: [
+      { name: 'Jugo de fruta natural', amount: '240ml' },
+      { name: 'Gelatina sin sabor', amount: '4 sobres (28g)' },
+      { name: 'Miel o azúcar', amount: '2 cucharadas' },
+      { name: 'Destilado de THC', amount: 'según dosis' },
+      { name: 'Lecitina de girasol', amount: '1 cucharadita' },
+    ],
+    steps: [
+      'Calienta el jugo de fruta a 60°C en una olla pequeña. No dejes que hierva.',
+      'Espolvorea la gelatina sobre el jugo caliente y mezcla hasta disolver completamente.',
+      'Agrega la miel y la lecitina de girasol. Mezcla 2 minutos.',
+      'Retira del fuego y espera que baje a 55°C. Añade el destilado y mezcla vigorosamente 3 minutos.',
+      'Vierte la mezcla en moldes de silicona para gomitas con una jeringa o pipeta.',
+      'Refrigera mínimo 4 horas. Desmolda y guarda en recipiente hermético.',
+    ],
+    tip: '💡 La lecitina de girasol es clave: emulsifica el THC (liposoluble) con el jugo (hidrosoluble) para una distribución uniforme.'
+  },
+  {
+    emoji: '🥥', bg: '#E6F0FB',
+    tag: 'Versátil · 15 min',
+    title: 'Aceite de coco infusionado',
+    desc: 'Base perfecta para cápsulas, recetas saladas y aplicaciones tópicas.',
+    tiempo: '15 min', porciones: '250ml',
+    ingredients: [
+      { name: 'Aceite de coco virgen', amount: '250ml' },
+      { name: 'Destilado de THC', amount: 'según dosis' },
+      { name: 'Lecitina de girasol (opcional)', amount: '1 cucharadita' },
+    ],
+    steps: [
+      'Calienta el aceite de coco a baño María hasta derretir completamente (aprox 55°C).',
+      'Retira del fuego y espera que baje a 55-60°C. Agrega la lecitina si vas a usar.',
+      'Añade el destilado de THC pesado previamente. Mezcla con varilla durante 3-4 minutos.',
+      'El aceite debe quedar completamente homogéneo, sin separaciones visibles.',
+      'Vierte en frasco de vidrio oscuro con tapa hermética.',
+      'Etiqueta con la concentración (mg THC por ml) y fecha de preparación.',
+    ],
+    tip: '💡 Para calcular mg/ml: divide el THC total en mg por los ml de aceite. Ejemplo: 900mg THC en 250ml = 3.6mg/ml. Conserva en lugar fresco y oscuro.'
+  },
+  {
+    emoji: '🍪', bg: '#F5E8F0',
+    tag: 'Popular · 40 min',
+    title: 'Cookies de avena',
+    desc: 'Textura rústica, sabor reconfortante. Fácil de porcionar.',
+    tiempo: '40 min', porciones: '20 cookies',
+    ingredients: [
+      { name: 'Mantequilla de cannabis', amount: '120g' },
+      { name: 'Avena en hojuelas', amount: '200g' },
+      { name: 'Harina', amount: '120g' },
+      { name: 'Azúcar morena', amount: '150g' },
+      { name: 'Huevo', amount: '1 und' },
+      { name: 'Esencia de vainilla', amount: '1 cdta' },
+      { name: 'Bicarbonato', amount: '½ cdta' },
+    ],
+    steps: [
+      'Precalienta el horno a 175°C. Cubre bandejas con papel mantequilla.',
+      'Bate la mantequilla de cannabis con el azúcar hasta obtener una mezcla cremosa.',
+      'Agrega el huevo y la vainilla. Mezcla bien.',
+      'Incorpora la harina y el bicarbonato. Finaliza añadiendo la avena.',
+      'Forma bolitas de aproximadamente 30g cada una (usa balanza para uniformidad).',
+      'Aplana ligeramente y hornea 12-14 minutos. Deja enfriar 10 min antes de mover.',
+    ],
+    tip: '💡 Pesa cada bolita de masa para garantizar la misma dosis por cookie. Deja enfriar completamente antes de comer, la textura mejora al enfriarse.'
+  },
+  {
+    emoji: '🍵', bg: '#E8F0E6',
+    tag: 'Rápido · 10 min',
+    title: 'Latte dorado con cannabis',
+    desc: 'Infusión calmante de cúrcuma y especias. Inicio más rápido que sólidos.',
+    tiempo: '10 min', porciones: '1 taza',
+    ingredients: [
+      { name: 'Leche entera o vegetal', amount: '250ml' },
+      { name: 'Aceite de coco infusionado', amount: 'según dosis' },
+      { name: 'Cúrcuma en polvo', amount: '½ cdta' },
+      { name: 'Canela', amount: '¼ cdta' },
+      { name: 'Jengibre en polvo', amount: '¼ cdta' },
+      { name: 'Miel', amount: '1 cda' },
+      { name: 'Pimienta negra', amount: '1 pizca' },
+    ],
+    steps: [
+      'Calienta la leche en una olla pequeña a fuego medio-bajo. No dejes hervir.',
+      'Cuando llegue a 60°C, retira del fuego.',
+      'Agrega el aceite de coco infusionado y las especias. Mezcla muy bien.',
+      'Añade la miel. La pimienta negra aumenta la absorción de la cúrcuma.',
+      'Usa batidor de leche o licuadora para emulsionar el aceite en la leche.',
+      'Sirve inmediatamente. Los efectos pueden comenzar antes que los edibles sólidos.',
+    ],
+    tip: '💡 Las bebidas con cannabis tienen un inicio más rápido (20-45 min) porque parte del THC se absorbe a través de la mucosa bucal. Ajusta la dosis en consecuencia.'
+  },
+];
+
+const grid = document.getElementById('recipes-grid');
+recipes.forEach((r, i) => {
+  const card = document.createElement('div');
+  card.className = 'recipe-card';
+  card.innerHTML = `
+    <div class="recipe-thumb" style="background:${r.bg}">${r.emoji}</div>
+    <div class="recipe-body">
+      <div class="recipe-tag">${r.tag}</div>
+      <div class="recipe-title">${r.title}</div>
+      <p class="recipe-desc">${r.desc}</p>
+      <div class="recipe-meta">
+        <span>⏱ ${r.tiempo}</span>
+        <span>🍽 ${r.porciones}</span>
+      </div>
+    </div>
+  `;
+  card.addEventListener('click', () => openModal(i));
+  grid.appendChild(card);
+});
+
+function openModal(i) {
+  const r = recipes[i];
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <div class="modal-thumb">${r.emoji}</div>
+    <div class="modal-tag">${r.tag}</div>
+    <h2>${r.title}</h2>
+    <p style="color:var(--gray);font-size:0.9rem;margin:0.5rem 0 1.5rem;line-height:1.7">${r.desc}</p>
+
+    <div class="modal-section">
+      <h3>Ingredientes</h3>
+      <ul class="ingredients-list">
+        ${r.ingredients.map(ing => `<li><span>${ing.name}</span><span class="ingredient-amount">${ing.amount}</span></li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="modal-section">
+      <h3>Preparación</h3>
+      <ol class="steps-list">
+        ${r.steps.map(s => `<li>${s}</li>`).join('')}
+      </ol>
+    </div>
+
+    <div class="modal-tip">${r.tip}</div>
+  `;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal')) closeModal();
+});
+</script>
+</body>
+</html>
